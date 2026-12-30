@@ -5,13 +5,13 @@ const W=(s,z,b)=>{cv.font=`${b?'bold ':''}100px Helvetica, Arial, "Liberation Sa
 const clean=s=>String(s??'').replace(/₹\s?/g,'Rs. ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/[^\x20-\x7e\xa0-\xff\n]/g,'?');
 const amt=n=>'Rs. '+money(n).replace(/₹\s?/,'');
 let pages=[],c,y;
-const text=(s,x,yy,z=10,b=0,right=0,col='0.16 0.07 0.09')=>{s=clean(s);if(right)x-=W(s,z,b);c.push(`${col} rg BT /F${b?2:1} ${z} Tf ${x.toFixed(2)} ${yy.toFixed(2)} Td (${s.replace(/[\\()]/g,'\\$&')}) Tj ET`)};
+const text=(s,x,yy,z=10,b=0,right=0,col='0.10 0.12 0.12')=>{s=clean(s);if(right)x-=W(s,z,b);c.push(`${col} rg BT /F${b?2:1} ${z} Tf ${x.toFixed(2)} ${yy.toFixed(2)} Td (${s.replace(/[\\()]/g,'\\$&')}) Tj ET`)};
 const wrap=(s,w,z)=>{const out=[];for(const para of clean(s).split('\n')){let l='';for(let word of para.split(/\s+/)){while(W(word,z)>w){let k=word.length;while(k>1&&W(word.slice(0,k),z)>w)k--;if(l){out.push(l);l=''}out.push(word.slice(0,k));word=word.slice(k)}if(l&&W(l+' '+word,z)>w){out.push(l);l=word}else l=l?l+' '+word:word}out.push(l)}return out};
-const rule=yy=>c.push(`0.85 0.76 0.74 RG 0.7 w 45 ${yy} m 550 ${yy} l S`);
+const rule=yy=>c.push(`0.82 0.85 0.84 RG 0.7 w 45 ${yy} m 550 ${yy} l S`);
 const page=()=>{c=[];pages.push(c);y=790};
 const need=h=>{if(y-h<50){page();head()}};
 const head=()=>{text('Item',45,y,9,1);text('Qty',345,y,9,1,1);text('Unit',358,y,9,1);text('Rate',465,y,9,1,1);text('Amount',550,y,9,1,1);rule(y-7);y-=22};
-page();c.push('0.353 0.102 0.169 rg 0 752 595 90 re f');
+page();c.push('0.122 0.231 0.216 rg 0 752 595 90 re f');
 text(co.name,45,798,20,1,0,'1 1 1');text([co.phone,co.email].filter(Boolean).join('  |  '),45,778,10,0,0,'1 1 1');text('Quotation',550,798,16,1,1,'1 1 1');text(q.no,550,778,10,0,1,'1 1 1');
 y=726;text('Prepared for',45,y,9);text('Date: '+dt(q.date),550,y,10,0,1);y-=15;text(cust.name||'',45,y,12,1);text('Valid until: '+dt(q.valid),550,y,10,0,1);y-=14;
 for(const l of wrap([cust.phone,cust.address].filter(Boolean).join(', '),330,10)){text(l,45,y);y-=13}
